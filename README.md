@@ -211,7 +211,8 @@ public class MainActivity extends Activity {
 # EXPECTED OUTPUT
 ENERGY CONSUMPTION CALCULATOR
 
-<img width="1600" height="839" alt="WhatsApp Image 2026-11-30 at 10 21 46 AM" src="https://github.com/user-attachments/assets/29696373-be99-4ddc-b2f5-fcb9334cb887" />
+![Uploading image.png…]()
+
 
 
 
