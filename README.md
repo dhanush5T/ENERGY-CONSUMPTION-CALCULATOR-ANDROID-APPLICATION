@@ -60,8 +60,160 @@ Cost = Energy Consumption × Tariff per Unit
 11.	Display the estimated electricity cost.
 12.	Stop.
 
+# XML
+```
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Energy Consumption Calculator"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/power"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Power (Watts)"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/hours"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Hours used per day"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/days"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Number of days"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/rate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Cost per unit (₹)"
+            android:inputType="numberDecimal" />
+
+        <Button
+            android:id="@+id/calculate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calculate Consumption" />
+
+        <TextView
+            android:id="@+id/result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Results will appear here"
+            android:textSize="18sp"
+            android:padding="16dp" />
+
+    </LinearLayout>
+</ScrollView>
+```
+
+# JAVA PROGRAM
+```
+package com.example.energyconsumptioncalculator;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.util.Locale;
+
+public class MainActivity extends Activity {
+
+    EditText power, hours, days, rate;
+    TextView result;
+    Button calculate;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        power = findViewById(R.id.power);
+        hours = findViewById(R.id.hours);
+        days = findViewById(R.id.days);
+        rate = findViewById(R.id.rate);
+        result = findViewById(R.id.result);
+        calculate = findViewById(R.id.calculate);
+
+        calculate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    double p = Double.parseDouble(
+                            power.getText().toString().trim());
+                    double h = Double.parseDouble(
+                            hours.getText().toString().trim());
+                    int d = Integer.parseInt(
+                            days.getText().toString().trim());
+                    double r = Double.parseDouble(
+                            rate.getText().toString().trim());
+
+                    if (p <= 0 || h < 0 || h > 24 ||
+                            d < 1 || d > 31 || r < 0) {
+                        Toast.makeText(
+                                MainActivity.this,
+                                "Enter valid values",
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    double daily = (p * h) / 1000.0;
+                    double monthly = daily * d;
+                    double cost = monthly * r;
+
+                    String output = String.format(
+                            Locale.getDefault(),
+                            "Daily Consumption: %.2f kWh\n\n" +
+                                    "Monthly Consumption: %.2f units\n\n" +
+                                    "Estimated Electricity Cost: ₹%.2f",
+                            daily, monthly, cost);
+
+                    result.setText(output);
+
+                } catch (NumberFormatException e) {
+                    Toast.makeText(
+                            MainActivity.this,
+                            "Please fill in all fields correctly",
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+}
+```
+
+
 # EXPECTED OUTPUT
 ENERGY CONSUMPTION CALCULATOR
+
+<img width="1600" height="839" alt="WhatsApp Image 2026-11-30 at 10 21 46 AM" src="https://github.com/user-attachments/assets/29696373-be99-4ddc-b2f5-fcb9334cb887" />
+
+
 
 # APPLICATION FEATURES
 
